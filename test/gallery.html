@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Gallery 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            min-height: 100vh;
+        }
+
+        h1 { text-align: center; color: #c0335e; padding: 24px 10px 10px; }
+        p  { text-align: center; color: #7a3a4a; margin-bottom: 20px; font-size: 14px; }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 14px;
+            padding: 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(220,60,100,0.35);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            background: #fff;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 26px rgba(220,60,100,0.5);
+        }
+
+        .btn-back {
+            display: block;
+            margin: 26px auto 40px;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #f06090, #e0305a);
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(220,50,90,0.4);
+            transition: transform 0.15s;
+        }
+        .btn-back:hover { transform: translateY(-2px); }
+
+        /* ── Lightbox ── */
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.82);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            animation: lbFade 0.2s ease;
+        }
+        #lightbox.open { display: flex; }
+
+        @keyframes lbFade {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        #lightbox img {
+            max-width: 88vw;
+            max-height: 82vh;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            animation: lbZoom 0.25s ease;
+            user-select: none;
+        }
+
+        @keyframes lbZoom {
+            from { transform: scale(0.85); opacity: 0; }
+            to   { transform: scale(1);    opacity: 1; }
+        }
+
+        /* ปุ่มปิด */
+        #lb-close {
+            position: absolute;
+            top: 18px; right: 22px;
+            font-size: 32px;
+            color: white;
+            cursor: pointer;
+            line-height: 1;
+            opacity: 0.85;
+            transition: opacity 0.15s, transform 0.15s;
+        }
+        #lb-close:hover { opacity: 1; transform: scale(1.2); }
+
+        /* ปุ่มซ้าย / ขวา */
+        .lb-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 36px;
+            color: white;
+            cursor: pointer;
+            opacity: 0.75;
+            transition: opacity 0.15s, transform 0.15s;
+            padding: 10px;
+            user-select: none;
+        }
+        .lb-arrow:hover { opacity: 1; transform: translateY(-50%) scale(1.15); }
+        #lb-prev { left: 16px; }
+        #lb-next { right: 16px; }
+
+        /* counter */
+        #lb-counter {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📸 คลังรูปของเรา</h1>
+
+<div class="gallery" id="gallery">
+    <img src="images/b1.jpg">
+    <img src="images/b2.jpg">
+    <img src="images/b3.jpg">
+    <img src="images/b4.jpg">
+    <img src="images/b5.jpg">
+    <img src="images/b6.jpg">
+    <img src="images/b7.jpg">
+    <img src="images/b8.jpg">
+    <img src="images/b9.jpg">
+    <img src="images/b10.jpg">
+    <img src="images/b11.jpg">
+    <img src="images/b12.jpg">
+    <img src="images/b13.jpg">
+    <img src="images/b14.jpg">
+    <img src="images/b15.jpg">
+    <img src="images/b16.jpg">
+    <img src="images/b17.jpg">
+    <img src="images/b18.jpg">
+    <img src="images/b19.jpg">
+    <img src="images/b20.jpg">
+    <img src="images/b21.jpg">
+    <img src="images/b22.jpg">
+    <img src="images/b23.jpg">
+    <img src="images/b24.jpg">
+    <img src="images/b25.jpg">
+    <img src="images/b26.jpg">
+    <img src="images/b27.jpg">
+    <img src="images/b28.jpg">
+    <img src="images/b29.jpg">
+    <img src="images/b30.jpg">
+    <img src="images/b31.jpg">
+    <img src="images/b32.jpg">
+    <img src="images/b33.jpg">
+</div>
+
+<button class="btn-back" onclick="goLast()">💌 ไปหน้าสุดท้าย</button>
+<!-- Lightbox -->
+<div id="lightbox">
+    <span id="lb-close">✕</span>
+    <span class="lb-arrow" id="lb-prev">‹</span>
+    <img id="lb-img" src="" alt="">
+    <span class="lb-arrow" id="lb-next">›</span>
+    <div id="lb-counter"></div>
+</div>
+
+<script>
+    const imgs = Array.from(document.querySelectorAll('.gallery img'));
+    const lb      = document.getElementById('lightbox');
+    const lbImg   = document.getElementById('lb-img');
+    const lbCount = document.getElementById('lb-counter');
+    let cur = 0;
+
+    function openLb(idx) {
+        cur = idx;
+        lbImg.src = imgs[cur].src;
+        lbCount.textContent = (cur + 1) + ' / ' + imgs.length;
+        lb.classList.add('open');
+    }
+
+    function closeLb() { lb.classList.remove('open'); }
+
+    function showNext() { cur = (cur + 1) % imgs.length; openLb(cur); }
+    function showPrev() { cur = (cur - 1 + imgs.length) % imgs.length; openLb(cur); }
+
+    // คลิกรูปใน gallery
+    imgs.forEach((img, i) => img.addEventListener('click', () => openLb(i)));
+
+    document.getElementById('lb-close').addEventListener('click', closeLb);
+    document.getElementById('lb-next').addEventListener('click', showNext);
+    document.getElementById('lb-prev').addEventListener('click', showPrev);
+
+    // คลิกพื้นหลังเพื่อปิด
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+
+    // กดคีย์บอร์ด
+    document.addEventListener('keydown', e => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'ArrowRight') showNext();
+        if (e.key === 'ArrowLeft')  showPrev();
+        if (e.key === 'Escape')     closeLb();
+    });
+
+    function goLast() {
+        window.location.href = "last.html";
+    }
+</script>
+
+</body>
+</html>
