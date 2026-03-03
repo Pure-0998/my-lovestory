@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ขอโทษนะ 🤍</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Dancing+Script:wght@700&display=swap');
+
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.95);
+            padding: 42px 36px;
+            width: 360px;
+            border-radius: 28px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(120,80,160,0.35);
+            animation: fadeIn 1.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .emoji {
+            font-size: 56px;
+            animation: shake 2s infinite;
+        }
+
+        @keyframes shake {
+            0%,100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #6a4c93;
+            margin: 12px 0 10px;
+        }
+
+        p {
+            font-size: 15px;
+            color: #5a4a6a;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        button {
+            padding: 12px 26px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #8e7cc3, #6a4c93);
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(120,80,160,0.4);
+            margin: 6px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        .float {
+            position: absolute;
+            bottom: -40px;
+            animation: up linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes up {
+            from { transform: translateY(0); }
+            to { transform: translateY(-110vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="emoji">🥺</div>
+    <h1>ขอโทษนะ</h1>
+    <p>
+        ที่ผ่านมาดื้อพูดไม่ฟังทำนิสัยไม่ดีใส่เธอ<br>
+        เค้าขอโทษจากใจจริง  <br>
+        อยากให้รู้ว่าเค้ารักเธอเสมอไม่อยากให้เธอไปไหน
+    </p>
+
+    <button onclick="gogallery()">💖 ยกโทษให้แล้ว</button>
+</div>
+
+<script>
+    // อีโมจิลอยเบาๆ
+    const emojis = ['🤍','✨','💔','💗','🌸'];
+    for (let i = 0; i < 16; i++) {
+        const e = document.createElement('div');
+        e.className = 'float';
+        e.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        e.style.left = Math.random() * 100 + '%';
+        e.style.fontSize = (14 + Math.random() * 22) + 'px';
+        e.style.animationDuration = (6 + Math.random() * 10) + 's';
+        document.body.appendChild(e);
+    }
+
+
+    function gogallery() {
+        window.location.href = "gallery.html";
+    }
+</script>
+
+</body>

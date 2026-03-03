@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Valentine</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Dancing+Script:wght@700&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff9a9e 40%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hearts-bg {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+
+        .heart-float {
+            position: absolute; bottom: -50px;
+            animation: floatUp linear infinite; opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0%   { transform: translateY(0); opacity: 0.7; }
+            100% { transform: translateY(-110vh); opacity: 0; }
+        }
+
+        .login-box {
+            position: relative; z-index: 1;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 44px 36px 36px;
+            width: 340px;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(220,60,100,0.35);
+            text-align: center;
+        }
+
+        .heart-icon {
+            font-size: 52px;
+            margin-bottom: 10px;
+            animation: heartbeat 1.4s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%,100%{transform:scale(1)}
+            50%{transform:scale(1.2)}
+        }
+
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #c0335e;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #e07090;
+            margin-bottom: 28px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 50px;
+            border: 2px solid #f9c0d0;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #f06090, #e0305a);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .error {
+            color: #d63031;
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<div class="login-box">
+    <div class="heart-icon">💖</div>
+    <h2>วันครบรอบ คือรหัส</h2>
+    <p class="subtitle">เพียงคุณเท่านั้นที่รู้ ✨</p>
+
+    <input type="password" id="password" placeholder="ใส่รหัสผ่าน...">
+
+    <button onclick="checkPassword()">💕 เข้าสู่ระบบ</button>
+
+    <div class="error" id="errorMsg">❌ รหัสไม่ถูกต้อง</div>
+</div>
+
+<script>
+    // เอฟเฟกต์หัวใจลอย
+    const bg = document.getElementById('heartsBg');
+    const emojis = ['❤️','💕','💖','💗','💓','🌹'];
+    for (let i = 0; i < 20; i++) {
+        const h = document.createElement('div');
+        h.className = 'heart-float';
+        h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        h.style.left = Math.random() * 100 + '%';
+        h.style.fontSize = (14 + Math.random() * 20) + 'px';
+        h.style.animationDuration = (6 + Math.random() * 8) + 's';
+        bg.appendChild(h);
+    }
+
+    // ตรวจสอบรหัส
+    function checkPassword() {
+        const password = document.getElementById("password").value;
+        const error = document.getElementById("errorMsg");
+
+        if (password === "200468") {
+            alert("💖 เข้าสู่ระบบสำเร็จ!");
+            window.location.href = "welcome.html";
+        } else {
+            error.style.display = "block";
+            document.getElementById("password").value = "";
+        }
+    }
+</script>
+
+</body>
+</html>

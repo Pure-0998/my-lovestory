@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>สุดท้ายนี้…</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Dancing+Script:wght@700&display=swap');
+
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Kanit', sans-serif;
+    background: linear-gradient(135deg, #434343, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.card {
+    background: rgba(255,255,255,.95);
+    padding: 46px 40px;
+    width: 380px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 25px 70px rgba(0,0,0,.5);
+}
+.heart { font-size: 54px; animation: pulse 1.6s infinite; }
+@keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.25); }
+}
+h1 { font-family: 'Dancing Script', cursive; color: #b03050; }
+p  { font-size: 14.5px; line-height: 1.9; color: #444; margin: 20px 0 28px; }
+
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #b03050, #7a1f35);
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 6px;
+    transition: transform 0.15s;
+}
+.btn:hover { transform: translateY(-2px); }
+
+/* ซ่อนปุ่มปิดก่อน */
+#btn-close {
+    display: none;
+    opacity: 0;
+    animation: fadeInUp 0.7s ease forwards;
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+#countdown { display: none; font-size: 12px; color: #999; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<audio id="bgm" loop>
+    <source src="yungkidthueng.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <div class="heart">🤍</div>
+    <h1>สุดท้ายนี้…</h1>
+    <p>
+        ท้ายที่สุดนี้ถึงเธอ<br>
+        ผู้ที่เค้ารักมากที่สุด<br><br>
+        ในวันที่เธอเสียใจ<br>
+        เค้ายังอยู่ตรงนี้ ไม่ไปไหน<br>
+        และไม่เอาใครเค้ามาแทนเธอ<br>
+        ในเรื่องความรัก<br><br>
+        ขอให้เธอโชคดีนะครับ<br>
+        จากผู้ชายคนนี้
+    </p>
+
+    <button class="btn" id="btn-play" onclick="playMusic()">🎵 เปิดเพลง</button>
+    <div id="countdown"></div>
+    <br>
+    <button class="btn" id="btn-close" onclick="closeWeb()">ปิดเว็บ 🤍</button>
+</div>
+
+<script>
+const bgm = document.getElementById('bgm');
+bgm.volume = 0.4;
+let started = false;
+
+function playMusic() {
+    if (started) return;
+    started = true;
+
+    bgm.play();
+
+    // ปิดปุ่มกดซ้ำ
+    const btnPlay = document.getElementById('btn-play');
+    btnPlay.disabled = true;
+    btnPlay.style.opacity = '0.5';
+    btnPlay.style.cursor = 'default';
+
+    // เริ่ม countdown 20 วิ
+    const cd = document.getElementById('countdown');
+    cd.style.display = 'block';
+    let sec = 20;
+    cd.textContent = `⏳ อีก ${sec} วินาที…`;
+
+    const timer = setInterval(() => {
+        sec--;
+        if (sec > 0) {
+            cd.textContent = `⏳ อีก ${sec} วินาที…`;
+        } else {
+            clearInterval(timer);
+            cd.style.display = 'none';
+
+            // เด้งปุ่มปิดขึ้นมา
+            const btnClose = document.getElementById('btn-close');
+            btnClose.style.display = 'inline-block';
+        }
+    }, 1000);
+}
+
+function closeWeb() {
+    window.close();
+}
+</script>
+</body>
+</html>
